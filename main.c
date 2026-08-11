@@ -17,14 +17,14 @@ int pow2f(int n) {
     return 2 * pow2f(n - 1);
 }
 
-int main() {
-    void *p, *q;
+int main(void) {
+    unsigned char *p, *q;
     int ret, pgIdx, freeCnt, currentRank;
 
     printf("Unit test suite: \n");
     {
         printf("Phase 1 : \n");
-        p = malloc(TESTSIZE * sizeof(char) * 1024 * 1024);
+        p = (unsigned char *)malloc(TESTSIZE * sizeof(char) * 1024 * 1024);
         ret = init_page(p, MAXRANK0PAGE);
         ok(ret == OK);
     }
@@ -91,7 +91,7 @@ int main() {
         printf("Phase 8A: mixed 1\n");
         tCnt = 0;
         for (pgIdx = 0; pgIdx < MAXRANK0PAGE; pgIdx++, q = q + 1024 * 4) {
-            void *r = alloc_pages(1);
+            (void)alloc_pages(1);
         }
         dotOk(query_page_counts(MAXRANK) == 0);
         q = p;
